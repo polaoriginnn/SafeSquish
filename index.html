@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore toy chemical information and check packaging text against a starter database.">
+  <title>SquishSafe — Toy safety information</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="SquishSafe home"><span class="brand-mark" aria-hidden="true">✓</span>Squish<span>Safe</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#analyse">Analyse a label</a>
+        <a href="#database">Chemical database</a>
+        <a href="#about">About</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="container hero-inner">
+        <div>
+          <p class="eyebrow">Toy safety information</p>
+          <h1>Know what’s on<br>your toy’s label.</h1>
+          <p class="hero-copy">Read packaging text, explore chemical names and find official EU regulatory information.</p>
+          <div class="hero-actions"><a class="button primary" href="#analyse">Analyse a label <span aria-hidden="true">→</span></a><a class="button secondary" href="#database">Explore chemicals</a></div>
+        </div>
+        <aside class="hero-panel">
+          <div class="hero-symbol" aria-hidden="true">✓</div>
+          <h2>Information, not a safety certificate</h2>
+          <p>A photo cannot establish the chemical composition of a toy. SquishSafe looks for names in readable text, not chemicals in the material.</p>
+        </aside>
+      </div>
+    </section>
+    <div class="container main-content">
+      <section id="analyse" class="section">
+        <div class="section-heading">
+          <h2>Analyse toy packaging</h2>
+          <p>Use a clear photograph of the ingredients, material information or label, or enter the text manually.</p>
+        </div>
+        <div class="analyser-grid">
+          <div class="panel">
+            <h3>1. Add a photo</h3>
+            <label for="photoInput" class="dropzone" id="dropzone">
+              <span class="upload-mark" aria-hidden="true">↑</span>
+              <strong>Choose a packaging photo</strong>
+              <span>JPG, PNG or WebP · up to 10 MB</span>
+            </label>
+            <input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp" class="file-input">
+            <div class="preview-wrap" id="previewWrap" hidden>
+              <img id="photoPreview" alt="Preview of the selected packaging photo">
+              <p id="fileName" class="file-name"></p>
+              <button type="button" class="button secondary small" id="removePhoto">Remove photo</button>
+            </div>
+            <p class="notice" id="uploadStatus" role="status" aria-live="polite"></p>
+            <button type="button" class="button primary full" id="ocrButton" disabled>Read text from photo</button>
+            <progress id="ocrProgress" max="1" value="0" hidden aria-label="Text recognition progress"></progress>
+            <p id="ocrStatus" class="notice" role="status" aria-live="polite"></p>
+            <p class="small-print">OCR runs in your browser. The first use needs internet access to download the recognition library and language files; the photo is not uploaded to an analysis server by this code.</p>
+          </div>
+          <div class="panel">
+            <h3>2. Review and analyse text</h3>
+            <label for="labelText">Packaging text</label>
+            <textarea id="labelText" rows="8" placeholder="Paste or type the text from the label here. Recognised text will also appear here."></textarea>
+            <p class="small-print">Check the text against the packaging before generating a report. Recognition may miss or misread words.</p>
+            <div class="button-row">
+              <button type="button" class="button primary" id="analyseButton">Generate preliminary report</button>
+              <button type="button" class="button secondary" id="clearText">Clear text</button>
+            </div>
+            <button type="button" class="text-button" id="demoButton">Try a fictional sample label</button>
+            <p id="textStatus" class="notice" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <section id="report" class="panel report" aria-live="polite" hidden>
+          <div class="section-heading">
+            <p class="eyebrow">Preliminary label report</p>
+            <h3 id="reportTitle"></h3>
+            <p id="reportSummary"></p>
+          </div>
+          <div id="reportMatches" class="report-matches"></div>
+          <div class="info-box">
+            <strong>What this report cannot determine</strong>
+            <p>It cannot confirm chemical presence, concentration, exposure, legal compliance or overall safety. A label may mention an ingredient, a warning or a “free from” claim. No match is not proof of absence. This starter database is incomplete.</p>
+          </div>
+     <div class="recommendations">
+    <h4>Recommended next steps</h4>
+
+    <ul id="reportAdvice" class="next-steps"></ul>
+
+    <a class="button secondary"
+       href="https://ec.europa.eu/safety-gate-alerts/screen/webReport"
+       target="_blank"
+       rel="noopener noreferrer">
+        Check EU Safety Gate
+    </a>
+</div>
+            <li>Compare the matched words with the original packaging, including any “free from” claims.</li>
+            <li>Check product identification, manufacturer or importer details and available testing information.</li>
+            <li>Consult the linked rules and the <a href="https://ec.europa.eu/safety-gate-alerts/screen/webReport" target="_blank" rel="noopener noreferrer">EU Safety Gate</a> for product alerts. Absence of an alert does not establish safety.</li>
+          </ul>
+        </section>
+      </section>
+      <section id="database" class="section">
+        <div class="section-heading">
+          <h2>Chemical database</h2>
+          <p>Search five starter entries by chemical name, common abbreviation or Polish name.</p>
+        </div>
+        <div class="panel search-panel">
+          <form id="chemicalForm" role="search">
+            <label for="chemicalSearch">Search for a substance</label>
+            <div class="search-row">
+              <input id="chemicalSearch" type="search" placeholder="e.g. Cadmium, BPA, DEHP" autocomplete="off">
+              <button id="searchButton" type="submit" class="button primary">Search</button>
+              <button id="clearButton" type="button" class="button secondary">Clear</button>
+            </div>
+          </form>
+          <div class="search-hints" aria-label="Example searches">
+            <span>Examples:</span>
+            <button type="button" class="chip" data-query="Cadmium">Cadmium</button>
+            <button type="button" class="chip" data-query="Lead">Lead</button>
+            <button type="button" class="chip" data-query="Phthalates">Phthalates</button>
+            <button type="button" class="chip" data-query="Bisphenols">Bisphenols</button>
+            <button type="button" class="chip" data-query="PFAS">PFAS</button>
+          </div>
+          <div id="chemicalResults" aria-live="polite">Search the database to explore chemical substances.</div>
+        </div>
+        <p class="small-print legal-note">Regulatory summaries are selected examples, not a complete legal assessment. For the new EU Toy Safety Regulation (EU) 2025/2509, the general application date is 1 August 2030, with some provisions applying earlier. <a href="https://eur-lex.europa.eu/eli/reg/2025/2509/oj" target="_blank" rel="noopener noreferrer">Read Article 59.</a></p>
+      </section>
+      <section id="about" class="section about">
+        <div>
+          <h2>About SquishSafe</h2>
+          <p>SquishSafe is an educational project designed to make it easier to find chemical information associated with squishy toys and their packaging.</p>
+        </div>
+        <div class="info-box">
+          <strong>Use responsibly</strong>
+          <p>The website does not replace laboratory testing, expert advice, regulatory checks or a toy’s conformity assessment. Chemical names on a label are clues for further investigation, not a verdict about the product.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer><div class="container footer-inner"><span class="brand">Squish<span>Safe</span></span><span>Educational project · Preliminary information only</span><a href="#top">Back to top ↑</a></div></footer>
+</body>
+</html>
